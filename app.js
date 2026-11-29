@@ -9,7 +9,7 @@ const store = {
 
 let HERBS = [];
 const settings = Object.assign(
-  { photoSec: 4, answerSec: 2, shuffle: true, showChars: true, onlyWrong: false, chapters: null },
+  { photoSec: 4, answerSec: 2, shuffle: true, onlyWrong: false, chapters: null },
   store.get("drill.settings", {})
 );
 // 1초 단위로 통일 (이전 0.5초 단위 설정 보정)
@@ -26,7 +26,7 @@ function chapterList() { return [...new Set(HERBS.map(h => h.chapter))]; }
 function renderSetup() {
   $("photoSecOut").textContent = settings.photoSec + "초";
   $("answerSecOut").textContent = settings.answerSec + "초";
-  $("shuffle").checked = settings.shuffle; $("showChars").checked = settings.showChars;
+  $("shuffle").checked = settings.shuffle;
   $("onlyWrong").checked = settings.onlyWrong;
   $("wrongCount").textContent = wrong.size;
   const chips = $("chapters"); chips.innerHTML = "";
@@ -86,22 +86,6 @@ function fillAnswer(h) {
   $("aOriginLabel").textContent = h.originLabel;
   $("aOrigin").textContent = h.origin;
   $("aNote").textContent = h.note;
-  const box = $("aChars"); box.innerHTML = "";
-  if (settings.showChars) {
-    h.chars.forEach(c => {
-      const d = document.createElement("span");
-      d.className = "char" + (c.see ? "" : " off");
-      d.innerHTML = `<b></b><span></span>`;
-      d.querySelector("b").textContent = c.ch;
-      d.querySelector("span").textContent = c.see ? `${c.mean} → ${c.see}` : `${c.mean} · 사진에 없음(${c.why})`;
-      box.appendChild(d);
-    });
-    if (h.fallback) {
-      const d = document.createElement("span"); d.className = "char";
-      d.innerHTML = "<b>↳</b><span></span>"; d.querySelector("span").textContent = "단서: " + h.fallback;
-      box.appendChild(d);
-    }
-  }
 }
 function setPhase(p) {
   phase = p; elapsedBeforePause = 0; phaseStart = performance.now();
@@ -169,7 +153,7 @@ function toSetup() { stop(); renderSetup(); show("setup"); }
 function bind() {
   document.querySelectorAll("[data-step]").forEach(b =>
     b.addEventListener("click", () => setSec(b.dataset.step, settings[b.dataset.step] + +b.dataset.d)));
-  ["shuffle", "showChars", "onlyWrong"].forEach(k =>
+  ["shuffle", "onlyWrong"].forEach(k =>
     $(k).addEventListener("change", e => { settings[k] = e.target.checked; saveSettings(); renderSetup(); }));
   $("startBtn").onclick = () => start(pool());
   $("clearWrong").onclick = () => { if (confirm("다시 볼 목록을 비울까요?")) { wrong.clear(); store.set("drill.wrong", []); renderSetup(); } };

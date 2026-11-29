@@ -34,7 +34,11 @@ h2 { font-size: 26px; margin: 0 0 8px; }
 .stepper { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
 .stepper button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--soft); font-size: 22px; }
 .stepper output { font-size: 24px; font-weight: 700; min-width: 72px; text-align: center; }
-input[type=range] { width: 100%; accent-color: var(--red); }
+.time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.time-label { display: block; font-weight: 700; margin-bottom: 8px; }
+.time-item .stepper { gap: 8px; margin-bottom: 0; }
+.time-item .stepper output { min-width: 56px; font-size: 22px; }
+@media (max-width: 360px) { .time-item .stepper button { width: 38px; height: 38px; } .time-item .stepper output { min-width: 44px; font-size: 20px; } }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { border: 1px solid var(--line); background: var(--soft); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
 .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }

@@ -17,24 +17,23 @@
       <h1>약재감별 반사 훈련</h1>
       <p class="lead">사진이 나오면 정답이 뜨기 전에 <b>소리 내어</b> 약재 이름을 말해 보세요.</p>
 
-      <div class="field">
-        <label for="photoSec">사진 보기 시간</label>
-        <div class="stepper">
-          <button type="button" data-step="photoSec" data-d="-1" aria-label="사진 시간 줄이기">−</button>
-          <output id="photoSecOut">4초</output>
-          <button type="button" data-step="photoSec" data-d="1" aria-label="사진 시간 늘리기">+</button>
+      <div class="field time-row">
+        <div class="time-item">
+          <span class="time-label" id="photoSecLabel">사진 보기 시간</span>
+          <div class="stepper" role="group" aria-labelledby="photoSecLabel">
+            <button type="button" data-step="photoSec" data-d="-1" aria-label="사진 시간 줄이기">−</button>
+            <output id="photoSecOut">4초</output>
+            <button type="button" data-step="photoSec" data-d="1" aria-label="사진 시간 늘리기">+</button>
+          </div>
         </div>
-        <input id="photoSec" type="range" min="1" max="15" step="1" value="4">
-      </div>
-
-      <div class="field">
-        <label for="answerSec">정답 보기 시간</label>
-        <div class="stepper">
-          <button type="button" data-step="answerSec" data-d="-1" aria-label="정답 시간 줄이기">−</button>
-          <output id="answerSecOut">2초</output>
-          <button type="button" data-step="answerSec" data-d="1" aria-label="정답 시간 늘리기">+</button>
+        <div class="time-item">
+          <span class="time-label" id="answerSecLabel">정답 보기 시간</span>
+          <div class="stepper" role="group" aria-labelledby="answerSecLabel">
+            <button type="button" data-step="answerSec" data-d="-1" aria-label="정답 시간 줄이기">−</button>
+            <output id="answerSecOut">2초</output>
+            <button type="button" data-step="answerSec" data-d="1" aria-label="정답 시간 늘리기">+</button>
+          </div>
         </div>
-        <input id="answerSec" type="range" min="1" max="15" step="1" value="2">
       </div>
 
       <fieldset class="field">

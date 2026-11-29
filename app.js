@@ -24,7 +24,6 @@ let phaseStart = 0, elapsedBeforePause = 0, raf = 0, lastShown = -1;
 function chapterList() { return [...new Set(HERBS.map(h => h.chapter))]; }
 
 function renderSetup() {
-  $("photoSec").value = settings.photoSec; $("answerSec").value = settings.answerSec;
   $("photoSecOut").textContent = settings.photoSec + "초";
   $("answerSecOut").textContent = settings.answerSec + "초";
   $("shuffle").checked = settings.shuffle; $("showChars").checked = settings.showChars;
@@ -163,7 +162,6 @@ function toSetup() { stop(); renderSetup(); show("setup"); }
 
 // ---------- 이벤트 ----------
 function bind() {
-  ["photoSec", "answerSec"].forEach(k => $(k).addEventListener("input", e => setSec(k, +e.target.value)));
   document.querySelectorAll("[data-step]").forEach(b =>
     b.addEventListener("click", () => setSec(b.dataset.step, settings[b.dataset.step] + +b.dataset.d)));
   ["shuffle", "showChars", "onlyWrong"].forEach(k =>

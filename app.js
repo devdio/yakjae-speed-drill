@@ -9,7 +9,7 @@ const store = {
 
 let HERBS = [];
 const settings = Object.assign(
-  { photoSec: 4, answerSec: 2, shuffle: true, onlyWrong: false, chapters: null },
+  { photoSec: 4, answerSec: 3, shuffle: true, onlyWrong: false, chapters: null },
   store.get("drill.settings", {})
 );
 // 1초 단위로 통일 (이전 0.5초 단위 설정 보정)

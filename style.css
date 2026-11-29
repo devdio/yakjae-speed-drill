@@ -5,6 +5,7 @@
   --line: #e3e3e3;
   --soft: #f5f5f5;
   --red: #c00000;
+  --blue: #0b5cd5;
   --gray-ch: #a6a6a6;
   --radius: 12px;
   font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
@@ -12,23 +13,23 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121212; --fg: #f2f2f2; --muted: #a0a0a0; --line: #2c2c2c; --soft: #1d1d1d;
-    --red: #ff6b6b; --gray-ch: #6f6f6f;
+    --red: #ff6b6b; --gray-ch: #6f6f6f; --blue: #6aa8ff;
   }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); }
-body { -webkit-tap-highlight-color: transparent; }
+body { -webkit-tap-highlight-color: transparent; word-break: keep-all; overflow-wrap: anywhere; }
 button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 
 /* ---------- 설정 / 끝 화면 ---------- */
 .screen { min-height: 100%; }
-#setup, #done { display: flex; justify-content: center; padding: 24px 16px 40px; }
+#setup, #done { display: flex; justify-content: center; padding: 8px 16px 40px; }
 .setup-card { width: 100%; max-width: 520px; }
 .setup-card.center { text-align: center; margin-top: 12vh; }
-h1 { font-size: 28px; margin: 8px 0 6px; }
+h1 { font-size: 28px; margin: 0 0 6px; }
 h2 { font-size: 26px; margin: 0 0 8px; }
-.lead { color: var(--muted); margin: 0 0 22px; line-height: 1.5; }
+.lead { color: var(--blue); font-weight: 700; font-size: 17px; margin: 0 0 22px; line-height: 1.5; }
 .field { border: 0; padding: 0; margin: 0 0 20px; }
 .field > label, legend { display: block; font-weight: 700; margin-bottom: 8px; }
 .stepper { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }

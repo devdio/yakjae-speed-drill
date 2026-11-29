@@ -83,7 +83,8 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 
 .controls { display: flex; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .ghost { background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; min-width: 52px; }
-.ghost.wide { flex: 1; }
+.ghost.wide { flex: 1; padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+.progress-text, .phase-text { white-space: nowrap; }
 #wrongBtn[aria-pressed="true"] { background: var(--red); color: #fff; border-color: var(--red); }
 #backBtn { min-width: 44px; padding: 8px 12px; }
 
@@ -91,4 +92,38 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
   .answer { min-height: 140px; }
   .char { font-size: 12.5px; }
   .char b { font-size: 20px; }
+}
+
+/* ---------- 휴대폰 가로 화면: 왼쪽 사진(전체 높이) + 오른쪽 정답·조작 열 ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  #drill {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(230px, 34vw, 340px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "stage top" "stage answer" "stage controls";
+  }
+  .topbar { grid-area: top; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); padding: 6px 10px 6px 10px; padding-right: max(10px, env(safe-area-inset-right)); }
+  .countdown { font-size: 34px; }
+  .topbar { gap: 8px; }
+  .stage { grid-area: stage; padding: 6px; padding-left: max(6px, env(safe-area-inset-left)); }
+  .answer {
+    grid-area: answer; min-height: 0; overflow-y: auto;
+    border-top: 0; border-left: 1px solid var(--line);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8px 12px; padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .answer-hidden { padding-top: 0; font-size: 20px; }
+  .name { font-size: 30px; }
+  .origin { font-size: 16px; }
+  .chars { gap: 4px 12px; }
+  .char { font-size: 12px; }
+  .char b { font-size: 20px; }
+  .controls {
+    grid-area: controls; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    border-left: 1px solid var(--line);
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+  .controls .ghost { padding: 9px 6px; min-width: 0; white-space: nowrap; }
+  #pauseBtn { order: 1; } #wrongBtn { order: 2; } #prevBtn { order: 3; } #nextBtn { order: 4; }
 }

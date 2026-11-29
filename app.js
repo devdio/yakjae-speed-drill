@@ -139,7 +139,12 @@ function togglePause() {
   if (paused) { paused = false; phaseStart = performance.now(); tick(); }
   else { elapsedBeforePause += performance.now() - phaseStart; paused = true; cancelAnimationFrame(raf); }
   $("pausedBadge").hidden = !paused;
-  $("pauseBtn").textContent = paused ? "다시 시작" : "일시정지";
+  setPauseBtn();
+}
+function setPauseBtn() {
+  const b = $("pauseBtn"), t = paused ? "다시 시작" : "일시정지";
+  b.classList.toggle("is-paused", paused);
+  b.querySelector(".lbl").textContent = t; b.setAttribute("aria-label", t);
 }
 function toggleWrong() {
   const h = deck[pos]; if (!h) return;
@@ -149,7 +154,7 @@ function toggleWrong() {
 }
 function stop() {
   cancelAnimationFrame(raf); paused = false;
-  $("pausedBadge").hidden = true; $("pauseBtn").textContent = "일시정지";
+  $("pausedBadge").hidden = true; setPauseBtn();
 }
 function finish() {
   stop();

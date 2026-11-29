@@ -151,3 +151,41 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
   #setup #clearWrong { align-self: flex-start; padding: 0 6px; font-size: 13px; }
   #setup .help { font-size: 13px; }
 }
+
+/* ---------- 조작 버튼 아이콘 ---------- */
+.ico { width: 22px; height: 22px; fill: currentColor; display: block; margin: 0 auto; }
+.ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+#pauseBtn .ico, #wrongBtn .ico { display: none; }          /* 세로·PC: 글자 버튼 */
+#prevBtn .ico, #nextBtn .ico { width: 18px; height: 18px; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  /* 정답: 넘치면 위가 잘리지 않고 스크롤되도록 (가운데 정렬은 여백 auto로) */
+  .answer { justify-content: flex-start; }
+  #answerBody, .answer-hidden { margin-block: auto; }
+  .name { font-size: 28px; }
+  .chars { margin-top: 6px; }
+  /* 버튼 4개 한 줄, 아이콘만 */
+  .controls { display: flex; flex-wrap: nowrap; gap: 6px; }
+  .controls .ghost, .controls .ghost.wide { flex: 1 1 0; padding: 8px 0; min-width: 0; }
+  .controls .lbl { display: none; }
+  #pauseBtn .ico-pause, #wrongBtn .ico { display: block; }
+  #pauseBtn.is-paused .ico-pause { display: none; }
+  #pauseBtn.is-paused .ico-play { display: block; }
+  .controls .ico { width: 22px; height: 22px; }
+  #pauseBtn { order: 2; } #wrongBtn { order: 3; } #prevBtn { order: 1; } #nextBtn { order: 4; }
+}
+
+/* 아주 낮은 가로 화면(예: 568×320): 한 단계 더 촘촘하게 */
+@media (orientation: landscape) and (max-height: 340px) {
+  .topbar { padding-top: 4px; padding-bottom: 4px; }
+  .countdown { font-size: 28px; }
+  .answer { padding-top: 4px; padding-bottom: 4px; }
+  .name { font-size: 22px; }
+  .origin { font-size: 14px; margin-top: 2px; }
+  .note { font-size: 11px; }
+  .chars { gap: 2px 10px; margin-top: 4px; }
+  .char { font-size: 11px; }
+  .char b { font-size: 17px; }
+  .controls { padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
+  .controls .ghost, .controls .ghost.wide { padding: 6px 0; }
+}

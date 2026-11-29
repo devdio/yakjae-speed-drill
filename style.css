@@ -127,3 +127,27 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
   .controls .ghost { padding: 9px 6px; min-width: 0; white-space: nowrap; }
   #pauseBtn { order: 1; } #wrongBtn { order: 2; } #prevBtn { order: 3; } #nextBtn { order: 4; }
 }
+
+/* ---------- 휴대폰 가로 화면: 시작(설정) 화면 2열 — 훈련 시작 버튼이 스크롤 없이 보이게 ---------- */
+.col { display: contents; }   /* 세로·PC: 묶음 없이 기존 순서대로 */
+@media (orientation: landscape) and (max-height: 500px) {
+  #setup { padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); }
+  #setup .setup-card { max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-items: start; }
+  #setup .col { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  #setup .field, #setup .lead, #setup .must, #setup .count-info, #setup .primary, #setup .help { margin: 0; }
+  #setup .lead { font-size: 15px; line-height: 1.4; }
+  #setup .must { font-size: 17px; padding: 7px 10px; }
+  #setup legend, #setup .time-label { margin-bottom: 4px; font-size: 14px; }
+  #setup .chip { padding: 5px 10px; font-size: 13px; }
+  #setup .chips { gap: 6px; }
+  #setup .check { padding: 1px 0; font-size: 14px; }
+  #setup .check input { width: 18px; height: 18px; }
+  #setup .stepper button { width: 36px; height: 36px; font-size: 20px; }
+  #setup .stepper output { font-size: 20px; min-width: 40px; }
+  #setup .time-row { gap: 10px; }
+  #setup .time-item .stepper { gap: 4px; }
+  #setup .count-info { font-size: 13px; }
+  #setup #startBtn { padding: 12px; }
+  #setup #clearWrong { align-self: flex-start; padding: 0 6px; font-size: 13px; }
+  #setup .help { font-size: 13px; }
+}

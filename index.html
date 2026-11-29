@@ -14,6 +14,7 @@
   <!-- 설정 화면 -->
   <section id="setup" class="screen">
     <div class="setup-card">
+      <div class="col col-a">
       <p class="lead">아래의 훈련시작 버튼을 누르고, 사진이 나오면 정해진 시간안에서 정답을 맞춰보세요!</p>
 
       <div class="must" role="note">✍️ 한자 쓰기 연습은 필수!!!</div>
@@ -37,12 +38,14 @@
         </div>
       </div>
 
-      <fieldset class="field">
+      <fieldset class="field scope">
         <legend>범위</legend>
         <div id="chapters" class="chips"></div>
       </fieldset>
 
-      <fieldset class="field">
+      </div>
+      <div class="col col-b">
+      <fieldset class="field opts">
         <legend>옵션</legend>
         <label class="check"><input type="checkbox" id="shuffle" checked> 무작위 순서</label>
         <label class="check"><input type="checkbox" id="showChars" checked> 정답에 “사진 속 글자” 표시</label>
@@ -62,6 +65,7 @@
           <li>휴대폰: 화면 탭 = 다음, 아래 버튼으로 조작</li>
         </ul>
       </details>
+      </div>
     </div>
   </section>
 

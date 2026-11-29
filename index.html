@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>약재감별 반사 훈련</title>
+  <meta name="description" content="본초학 약재감별 — 사진을 보고 제한 시간 안에 약재 이름 떠올리기">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c00000'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='serif'%3E%E8%97%A5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 설정 화면 -->
+  <section id="setup" class="screen">
+    <div class="setup-card">
+      <h1>약재감별 반사 훈련</h1>
+      <p class="lead">사진이 나오면 정답이 뜨기 전에 <b>소리 내어</b> 약재 이름을 말해 보세요.</p>
+
+      <div class="field">
+        <label for="photoSec">사진 보기 시간</label>
+        <div class="stepper">
+          <button type="button" data-step="photoSec" data-d="-1" aria-label="사진 시간 줄이기">−</button>
+          <output id="photoSecOut">4초</output>
+          <button type="button" data-step="photoSec" data-d="1" aria-label="사진 시간 늘리기">+</button>
+        </div>
+        <input id="photoSec" type="range" min="1" max="15" step="1" value="4">
+      </div>
+
+      <div class="field">
+        <label for="answerSec">정답 보기 시간</label>
+        <div class="stepper">
+          <button type="button" data-step="answerSec" data-d="-1" aria-label="정답 시간 줄이기">−</button>
+          <output id="answerSecOut">2초</output>
+          <button type="button" data-step="answerSec" data-d="1" aria-label="정답 시간 늘리기">+</button>
+        </div>
+        <input id="answerSec" type="range" min="1" max="15" step="1" value="2">
+      </div>
+
+      <fieldset class="field">
+        <legend>범위</legend>
+        <div id="chapters" class="chips"></div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>옵션</legend>
+        <label class="check"><input type="checkbox" id="shuffle" checked> 무작위 순서</label>
+        <label class="check"><input type="checkbox" id="showChars" checked> 정답에 “사진 속 글자” 표시</label>
+        <label class="check"><input type="checkbox" id="onlyWrong"> 다시 볼 약재만 (<span id="wrongCount">0</span>개)</label>
+      </fieldset>
+
+      <p id="countInfo" class="count-info"></p>
+      <button id="startBtn" class="primary">시작</button>
+      <button id="clearWrong" class="link" type="button">다시 볼 목록 비우기</button>
+
+      <details class="help">
+        <summary>키보드 / 조작</summary>
+        <ul>
+          <li><kbd>Space</kbd> 일시정지 · 다시 시작</li>
+          <li><kbd>→</kbd> 바로 정답 / 다음 약재, <kbd>←</kbd> 이전 약재</li>
+          <li><kbd>X</kbd> 다시 볼 목록에 추가·빼기, <kbd>Esc</kbd> 설정으로</li>
+          <li>휴대폰: 화면 탭 = 다음, 아래 버튼으로 조작</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- 훈련 화면 -->
+  <section id="drill" class="screen" hidden>
+    <header class="topbar">
+      <button id="backBtn" class="ghost" aria-label="설정으로">✕</button>
+      <div id="progressText" class="progress-text">1 / 86</div>
+      <div id="phaseText" class="phase-text">사진</div>
+      <div id="countdown" class="countdown" aria-label="남은 시간(초)">4</div>
+    </header>
+
+    <main id="stage" class="stage">
+      <img id="photo" alt="약재 사진">
+      <div id="pausedBadge" class="paused-badge" hidden>일시정지</div>
+    </main>
+
+    <section id="answer" class="answer" aria-live="polite">
+      <div id="answerHidden" class="answer-hidden">이 약재의 이름은?</div>
+      <div id="answerBody" hidden>
+        <div class="name"><span id="aHanja"></span> <span id="aHangul" class="hangul"></span></div>
+        <div class="origin"><span id="aOriginLabel"></span>: <span id="aOrigin"></span></div>
+        <div id="aNote" class="note"></div>
+        <div id="aChars" class="chars"></div>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <button id="prevBtn" class="ghost" aria-label="이전">◀</button>
+      <button id="pauseBtn" class="ghost wide">일시정지</button>
+      <button id="wrongBtn" class="ghost wide">✗ 다시 보기</button>
+      <button id="nextBtn" class="ghost" aria-label="다음">▶</button>
+    </footer>
+  </section>
+
+  <!-- 끝 화면 -->
+  <section id="done" class="screen" hidden>
+    <div class="setup-card center">
+      <h2>한 바퀴 완료</h2>
+      <p id="doneText"></p>
+      <button id="againBtn" class="primary">다시 섞어서 한 번 더</button>
+      <button id="wrongOnlyBtn" class="secondary">다시 볼 약재만 연습</button>
+      <button id="toSetupBtn" class="link">설정으로</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

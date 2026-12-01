@@ -7,13 +7,14 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 저장 불가 환경 무시 */ } },
 };
 
+const MAX_SEC = 120; // 사진·정답 시간 최대(초)
 let HERBS = [];
 const settings = Object.assign(
-  { photoSec: 4, answerSec: 3, shuffle: true, onlyWrong: false, chapters: null },
+  { photoSec: 60, answerSec: 10, shuffle: true, onlyWrong: false, chapters: null },
   store.get("drill.settings", {})
 );
 // 1초 단위로 통일 (이전 0.5초 단위 설정 보정)
-["photoSec", "answerSec"].forEach(k => { settings[k] = Math.min(15, Math.max(1, Math.round(+settings[k] || 1))); });
+["photoSec", "answerSec"].forEach(k => { settings[k] = Math.min(MAX_SEC, Math.max(1, Math.round(+settings[k] || 1))); });
 let wrong = new Set(store.get("drill.wrong", []));
 
 // 진행 상태
@@ -51,7 +52,7 @@ function pool() {
   return HERBS.filter(h => settings.chapters.includes(h.chapter) && (!settings.onlyWrong || wrong.has(h.id)));
 }
 function setSec(key, v) {
-  settings[key] = Math.min(15, Math.max(1, Math.round(v)));
+  settings[key] = Math.min(MAX_SEC, Math.max(1, Math.round(v)));
   saveSettings(); renderSetup();
 }
 
@@ -151,8 +152,20 @@ function toSetup() { stop(); renderSetup(); show("setup"); }
 
 // ---------- 이벤트 ----------
 function bind() {
-  document.querySelectorAll("[data-step]").forEach(b =>
-    b.addEventListener("click", () => setSec(b.dataset.step, settings[b.dataset.step] + +b.dataset.d)));
+  document.querySelectorAll("[data-step]").forEach(b => {
+    const step = () => setSec(b.dataset.step, settings[b.dataset.step] + +b.dataset.d);
+    let delay = null, repeat = null;
+    const release = () => { clearTimeout(delay); clearInterval(repeat); delay = repeat = null; };
+    // 누르고 있으면 0.4초 뒤부터 빠르게 반복
+    b.addEventListener("pointerdown", e => {
+      if (e.button !== 0) return;
+      e.preventDefault(); step();
+      delay = setTimeout(() => { repeat = setInterval(step, 70); }, 400);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(t => b.addEventListener(t, release));
+    // 키보드(Enter/Space)로 누른 경우
+    b.addEventListener("click", e => { if (e.detail === 0) step(); });
+  });
   ["shuffle", "onlyWrong"].forEach(k =>
     $(k).addEventListener("change", e => { settings[k] = e.target.checked; saveSettings(); renderSetup(); }));
   $("startBtn").onclick = () => start(pool());
